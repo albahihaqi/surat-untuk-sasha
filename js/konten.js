@@ -43,7 +43,7 @@ window.KONTEN = {
   surat: {
     judulBaris1: "Love Letter’s",
     judulBaris2: "for You",
-    sapaan: "Hai sayang",
+    sapaan: "Hai Sashaaaaa",
     paragraf: [
       "Thank you for being someone yang selalu ada dan bikin hari-hariku terasa lebih berarti. I’m really grateful that somehow, di antara banyaknya orang di dunia ini, aku bisa dipertemukan sama kamu. Kamu mungkin nggak selalu sadar, but the little things you do selalu punya tempat tersendiri di hati aku. Thank you for listening, for staying, dan untuk semua moments yang udah kita lewatin bareng. Banyak hal kecil tentang kamu yang mungkin terlihat sederhana, tapi somehow selalu berhasil bikin aku senyum dan merasa beruntung punya kamu di hidup aku.",
       "I hope you know how special you are to me, and I hope we can keep making more memories together, dari hal-hal kecil sampai cerita-cerita yang mungkin belum pernah kita bayangkan. Semoga apa pun yang sedang kamu jalani, kamu selalu dikelilingi hal-hal baik dan orang-orang yang tulus.",
@@ -54,16 +54,16 @@ window.KONTEN = {
 
   /* ---------- UBAH DI SINI: FOTO ----------
      Urutan di daftar = urutan di kolase. Taruh berkas di assets/foto/.
-     Mau ganti urutan? Pindahkan barisnya. Mau tambah? Salin satu baris.
+     Mau ganti urutan? Pindahkan barisnya. Mau tambah? Salin  baris.
      bentuk: "tegak" (potret), "lebar" (lanskap), "kecil" (foto kecil + klip).
      Contoh baris:  { berkas: "assets/foto/foto-1.jpg", keterangan: "Hari itu", bentuk: "tegak" }  */
   judulKolase: "This Is Our Love Story",
   foto: [
-    { berkas: "assets/foto/foto-1.jpg", keterangan: "Satu",  bentuk: "tegak" },
-    { berkas: "assets/foto/foto-2.jpg", keterangan: "Dua",   bentuk: "tegak" },
-    { berkas: "assets/foto/foto-3.jpg", keterangan: "Tiga",  bentuk: "lebar" },
-    { berkas: "assets/foto/foto-4.jpg", keterangan: "Empat", bentuk: "kecil" },
-    { berkas: "assets/foto/foto-5.jpg", keterangan: "Lima",  bentuk: "tegak" }
+    { berkas: "assets/foto/foto-1.jpg", keterangan: "My favorite weekend pic",  bentuk: "tegak" },
+    { berkas: "assets/foto/foto-2.jpg", keterangan: "Howdy, cutie!",   bentuk: "tegak" },
+    { berkas: "assets/foto/foto-3.jpg", keterangan: "My beautiful girl",  bentuk: "lebar" },
+    { berkas: "assets/foto/foto-4.jpg", keterangan: "A quick mirror selfie", bentuk: "kecil" },
+    { berkas: "assets/foto/foto-5.jpg", keterangan: "You make the whole room glow",  bentuk: "tegak" }
   ],
 
   /* ---------- UBAH DI SINI: ENAM ALASAN ----------
