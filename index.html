@@ -1,119 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2a0508">
   <title>A Special Letter — Just for You</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tampilan.css">
+  <meta http-equiv="refresh" content="0; url=./coklat/index.html">
 </head>
-<body class="terkunci">
-
-  <!-- 1. SAMPUL AMPLOP -->
-  <section id="sampul" aria-labelledby="judulSampul">
-    <h1 id="judulSampul"><span data-isi="sampul.judul"></span><em data-isi="sampul.subjudul"></em></h1>
-    <div class="adegan-amplop">
-      <img class="hias hias-kiri" src="assets/dekorasi/bunga.svg" alt="" aria-hidden="true">
-      <img class="hias hias-kanan" src="assets/dekorasi/bunga.svg" alt="" aria-hidden="true">
-      <div class="amplop" id="amplop">
-        <div class="amplop-kertas" aria-hidden="true"></div>
-        <div class="amplop-depan" aria-hidden="true"></div>
-        <div class="amplop-tutup" aria-hidden="true"></div>
-        <button type="button" class="segel" id="segel" aria-label="Buka amplop">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="emas" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".6" stop-color="#d4a24c"/><stop offset="1" stop-color="#9c6d22"/></radialGradient></defs><path d="M50 4c8 0 11 6 18 7s13 5 13 13 6 10 6 18-6 10-6 18-5 12-13 13-10 9-18 9-11-6-18-7-13-5-13-13-6-10-6-18 6-10 6-18 5-12 13-13 10-7 18-7z" fill="url(#emas)"/><circle cx="50" cy="50" r="30" fill="none" stroke="#9c6d22" stroke-width="2" opacity=".6"/><path d="M50 67C33 55 33 40 42 37c5-1.5 8 1 8 4 0-3 3-5.500 8-4 9 3 9 18-8 30z" fill="#b8832f"/></svg>
-        </button>
-      </div>
-    </div>
-    <button type="button" class="tombol-garis" id="tombolBuka" data-isi="sampul.tombolBuka"></button>
-  </section>
-
-  <!-- ISI SURAT -->
-  <main id="surat" hidden>
-
-    <!-- 2. SAPAAN + MUSIK -->
-    <section id="sapaan" class="bagian">
-      <img class="hias hias-bunga-a" src="assets/dekorasi/bunga.svg" alt="" aria-hidden="true">
-      <div class="sapaan-teks">
-        <h2 id="judulSapaan" tabindex="-1"><span data-isi="sapaan.pembuka"></span><strong class="nama" data-isi="penerima"></strong></h2>
-      </div>
-
-      <div class="musik" aria-labelledby="judulMusik">
-        <p class="musik-judul" id="judulMusik" data-isi="sapaan.judulMusik"></p>
-        <div class="musik-kartu">
-          <img class="pita" src="assets/dekorasi/pita.svg" alt="" aria-hidden="true">
-          <img class="vinil" id="vinil" src="assets/dekorasi/vinil.svg" alt="" aria-hidden="true">
-          <div class="musik-sampul" aria-hidden="true"><span>♪</span></div>
-          <div class="musik-info">
-            <p class="musik-lagu" id="musikLagu"></p>
-            <p class="musik-artis" id="musikArtis"></p>
-            <div class="musik-bar" aria-hidden="true"><i id="musikProgres"></i></div>
-            <p class="musik-pesan" id="musikPesan" role="status"></p>
-          </div>
-          <button type="button" class="tombol-bulat" id="tombolMusik" aria-pressed="false"></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SURAT UTAMA -->
-    <section id="isiSurat" class="bagian" aria-labelledby="judulSurat">
-      <h2 id="judulSurat" class="judul-surat"><span data-isi="surat.judulBaris1"></span><em data-isi="surat.judulBaris2"></em></h2>
-      <img class="perangko" src="assets/dekorasi/perangko.svg" alt="" aria-hidden="true">
-      <article class="kertas-surat">
-        <p class="salam" data-isi="surat.sapaan"></p>
-        <div id="paragrafSurat"></div>
-        <p class="tanda-tangan"><span data-isi="surat.penutupTanda"></span><strong class="nama" data-isi="pengirim"></strong></p>
-      </article>
-    </section>
-
-    <!-- 4. KOLASE -->
-    <section id="kolase" class="bagian" aria-labelledby="judulKolase">
-      <h2 id="judulKolase" class="judul-kolase" data-isi="judulKolase"></h2>
-      <div class="kolase" id="kolaseFoto"></div>
-    </section>
-
-    <!-- 5. ENAM ALASAN -->
-    <section id="alasan" class="bagian" aria-labelledby="judulAlasan">
-      <h2 id="judulAlasan" class="judul-alasan"><span data-isi="judulAlasan1"></span><span data-isi="judulAlasan2"></span></h2>
-      <div class="alasan-bingkai">
-        <ul class="alasan-sisi alasan-kiri" id="alasanKiri"></ul>
-        <img class="tulip" src="assets/dekorasi/tulip.svg" alt="" aria-hidden="true">
-        <ul class="alasan-sisi alasan-kanan" id="alasanKanan"></ul>
-      </div>
-    </section>
-
-    <!-- 6. PENUTUP + 7. MYSTERY BOX -->
-    <section id="penutup" class="bagian" aria-labelledby="penutupBaris1">
-      <p class="penutup-1" id="penutupBaris1" data-isi="penutup.baris1"></p>
-      <p class="penutup-2"><strong data-isi="penutup.baris2Tebal"></strong> <span data-isi="penutup.baris2Sisa"></span></p>
-      <p class="tombol-garis tampil-saja" data-isi="penutup.baris3"></p>
-
-      <div class="kotak-area">
-        <div class="kotak" id="kotakVisual" aria-hidden="true">
-          <div class="kotak-tutup"><i></i></div>
-          <div class="kotak-badan"><i></i></div>
-        </div>
-        <button type="button" class="tombol-isi" id="tombolKotak" aria-expanded="false" aria-controls="panggung"></button>
-
-        <div class="panggung" id="panggung" hidden>
-          <div class="layar-bingkai">
-            <canvas id="layar" width="480" height="320" role="img" aria-label="Emoji piksel yang sedang bernyanyi"></canvas>
-            <p class="layar-teks" id="layarTeks" aria-hidden="true"></p>
-          </div>
-          <p class="kotak-lagu"><span id="kotakJudul"></span> — <span id="kotakArtis"></span></p>
-          <div class="kotak-kontrol">
-            <button type="button" class="tombol-garis" id="tombolPutarKotak" hidden></button>
-            <button type="button" class="tombol-garis" id="tombolUlang" hidden></button>
-          </div>
-          <p class="musik-pesan" id="pesanKotak" role="status"></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="js/konten.js"></script>
-  <script src="js/interaksi.js"></script>
+<body>
+  <p><a href="./coklat/index.html">Buka surat Sasha</a></p>
 </body>
 </html>

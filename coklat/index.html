@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFE4D6">
+  <title>A Special Letter — Just for You</title>
+  <link rel="stylesheet" href="../css/tampilan.css">
+</head>
+<body class="terkunci">
+<!--
+  Kerangka halaman. Berkas ini jarang perlu diubah.
+  Semua tulisan, nama, foto, lagu, video, dekorasi, dan warna
+  diatur di js/konten.js milik folder ini.
+-->
+<div id="aplikasi">
+
+  <!-- 1. SAMPUL BERSEGEL -->
+  <section id="sampul" class="sampul" aria-labelledby="judulSampul">
+    <div class="kelopak-lapis" aria-hidden="true"></div>
+    <div class="sampul-panggung">
+      <h1 id="judulSampul" class="sampul-judul">
+        <span class="sampul-judul-utama" data-isi="sampul.judul"></span>
+        <span class="sampul-judul-sub tangan" data-isi="sampul.subjudul"></span>
+      </h1>
+
+      <div class="amplop-meja">
+        <div class="amplop" id="amplop">
+          <div class="amplop-dalam"></div>
+          <div class="amplop-kertas" aria-hidden="true"></div>
+          <svg class="amplop-saku" viewBox="0 0 250 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="saku-badan" d="M0 0 L117 84 Q125 90 133 84 L250 0 L250 160 L0 160 Z"/>
+            <path class="saku-bawah" d="M0 160 L111 93 Q125 85 139 93 L250 160 Z"/>
+            <path class="saku-lipat" d="M0 160 L111 93 Q125 85 139 93 L250 160 M0 0 L117 84 Q125 90 133 84 L250 0"/>
+          </svg>
+          <div class="tutup-bayang" aria-hidden="true"><span></span></div>
+          <div class="amplop-tutup" aria-hidden="true">
+            <div class="tutup-pangkal"></div>
+            <div class="tutup-ujung"></div>
+          </div>
+          <button type="button" class="segel" id="segel">
+            <span class="dek dek-wax" data-dek="wax"></span>
+            <svg class="segel-retak" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polyline points="52,5 47,20 55,35 46,52 54,68 48,84 52,96"/></svg>
+          </button>
+        </div>
+        <span class="dek dek-perangko" data-dek="perangko"></span>
+        <span class="dek dek-bunga" data-dek="bunga"></span>
+      </div>
+
+      <p class="sampul-petunjuk" id="petunjukSampul" data-isi="sampul.petunjuk"></p>
+    </div>
+  </section>
+
+  <!-- kelopak melayang di latar (diatur di konten.js: dekorasi.kelopak) -->
+  <div class="kelopak-lapis" id="kelopakLatar" aria-hidden="true"></div>
+
+  <!-- ISI SURAT (muncul setelah amplop dibuka) -->
+  <main id="surat" class="surat" hidden>
+
+    <!-- 2. SAPAAN + PEMUTAR MUSIK -->
+    <section id="sapaan" class="bagian bagian-sapaan" aria-labelledby="judulSapaan">
+      <span class="dek dek-lily" data-dek="lily"></span>
+      <h2 id="judulSapaan" class="sapaan-judul" tabindex="-1">
+        <span class="sapaan-pembuka" data-ketik="sapaan.pembuka"></span>
+        <span class="sapaan-nama tangan" data-ketik="sapaan.nama" data-kecepatan="lambat"></span>
+      </h2>
+
+      <div class="pemutar" id="pemutar">
+        <span class="dek dek-pita" data-dek="pita"></span>
+        <div class="pemutar-piringan" aria-hidden="true">
+          <img class="vinil" id="vinil" alt="" draggable="false">
+          <span class="dek dek-musik" data-dek="musik"></span>
+        </div>
+        <div class="pemutar-info">
+          <p class="pemutar-judul" id="judulLagu"></p>
+          <p class="pemutar-status" id="statusLagu" role="status" aria-live="polite"></p>
+          <div class="pemutar-progres" aria-hidden="true"><span id="progresLagu"></span></div>
+          <p class="pemutar-waktu" aria-hidden="true"><span id="waktuKini">0:00</span><span id="waktuTotal">0:00</span></p>
+        </div>
+        <button type="button" class="tombol tombol-utama tombol-musik" id="tombolMusik" aria-pressed="false"></button>
+      </div>
+    </section>
+
+    <!-- 3. SURAT UTAMA -->
+    <section id="isiSurat" class="bagian bagian-surat" aria-labelledby="judulSurat">
+      <span class="dek dek-burung" data-dek="burung"></span>
+      <article class="kertas">
+        <span class="dek dek-bingkai" data-dek="bingkai"></span>
+        <header class="kertas-kepala">
+          <h2 id="judulSurat" class="judul-dua-baris judul-surat">
+            <span data-isi="surat.judulBaris1"></span>
+            <span class="tangan" data-isi="surat.judulBaris2"></span>
+          </h2>
+          <button type="button" class="tombol-teks" id="tombolSemuaTeks"></button>
+        </header>
+        <div class="kertas-isi" id="kertasIsi" tabindex="-1">
+          <p class="salam" data-ketik="surat.salam"></p>
+          <div id="paragrafSurat"></div>
+          <p class="tanda-tangan" id="tandaTangan">
+            <span class="tanda-kalimat" data-isi="surat.penutupTanda"></span>
+            <span class="tanda-nama tangan" data-isi="surat.namaTanda"></span>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. GALERI FOTO -->
+    <section id="galeri" class="bagian bagian-galeri" aria-labelledby="judulGaleri">
+      <span class="dek dek-ceri" data-dek="ceri"></span>
+      <h2 id="judulGaleri" class="judul-galeri" data-isi="judulGaleri"></h2>
+      <div class="kolase" id="kolase"></div>
+      <span class="dek dek-kamera" data-dek="kamera"></span>
+    </section>
+
+    <!-- 5. ENAM ALASAN -->
+    <section id="alasan" class="bagian bagian-alasan" aria-labelledby="judulAlasan">
+      <h2 id="judulAlasan" class="judul-dua-baris judul-alasan">
+        <span data-isi="judulAlasan1"></span>
+        <span class="tangan" data-isi="judulAlasan2"></span>
+      </h2>
+      <div class="alasan-tata">
+        <ul class="alasan-kolom alasan-kiri" id="alasanKiri"></ul>
+        <span class="dek dek-tulip" data-dek="tulip"></span>
+        <ul class="alasan-kolom alasan-kanan" id="alasanKanan"></ul>
+      </div>
+    </section>
+
+    <!-- 6. PENUTUP + 7. MYSTERY BOX -->
+    <section id="penutup" class="bagian bagian-penutup" aria-labelledby="penutupBaris1">
+      <p class="penutup-baris" id="penutupBaris1" data-isi="penutup.baris1"></p>
+      <p class="penutup-baris" data-isi="penutup.baris2"></p>
+      <p class="penutup-tanda tangan" data-isi="penutup.baris3"></p>
+
+      <div class="kotak-area" id="kotakArea">
+        <button type="button" class="tombol-kotak" id="tombolKotak" aria-haspopup="dialog" aria-controls="layarVideo">
+          <span class="kotak-visual" id="kotakVisual"><span class="dek dek-box" data-dek="box"></span></span>
+          <span class="tombol tombol-utama kotak-label" id="labelKotak"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PEMUTAR VIDEO MYSTERY BOX -->
+  <div class="layar-video" id="layarVideo" role="dialog" aria-modal="true" aria-labelledby="layarJudul" hidden>
+    <div class="layar-gelap" id="layarGelap"></div>
+    <div class="layar-isi" id="layarIsi">
+      <div class="layar-panggung">
+        <video class="layar-video-el" id="videoKejutan" playsinline webkit-playsinline controls preload="none"></video>
+        <button type="button" class="tombol tombol-utama layar-putar" id="tombolPutarVideo" hidden></button>
+        <div class="layar-akhir" id="layarAkhir" hidden>
+          <button type="button" class="tombol tombol-utama" id="tombolUlangVideo"></button>
+          <button type="button" class="tombol tombol-garis" id="tombolTutupAkhir"></button>
+        </div>
+        <p class="layar-pesan" id="pesanVideo" role="status"></p>
+      </div>
+      <div class="layar-kontrol">
+        <h2 class="sr-only" id="layarJudul">Video kejutan</h2>
+        <p class="layar-petunjuk" id="petunjukPutar" hidden></p>
+        <button type="button" class="tombol tombol-garis layar-tutup" id="tombolTutupVideo"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOTO DIBUKA LEBIH BESAR -->
+  <dialog class="foto-besar" id="fotoBesar" aria-labelledby="fotoBesarKet">
+    <figure class="foto-besar-bingkai">
+      <img id="fotoBesarGambar" alt="">
+      <figcaption class="tangan" id="fotoBesarKet"></figcaption>
+    </figure>
+    <button type="button" class="tombol tombol-utama foto-besar-tutup" id="tombolTutupFoto"></button>
+  </dialog>
+
+</div>
+
+<script src="js/konten.js"></script>
+<script src="../js/interaksi.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Foto untuk versi ini: foto-1.jpg sampai foto-9.jpg (slot 1 sampai 9).
+
+Mengganti foto: timpa berkasnya dengan nama yang sama, lalu muat ulang.
+Bentuk bingkai otomatis mengikuti foto baru (tegak, mendatar, atau persegi).
+
+Memakai nama lain: taruh fotonya di folder ini, lalu ubah slotnya di
+js/konten.js (bagian FOTO):
+  berkas: "assets/foto/nama-foto.jpg",
+  keterangan: "Hari pertama kita jalan bareng"
+
+Nama berkas harus sama persis, termasuk huruf besar-kecil dan .jpg/.png.
